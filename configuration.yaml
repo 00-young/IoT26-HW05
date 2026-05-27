@@ -1,0 +1,19 @@
+default_config:
+
+frontend:
+  themes: !include_dir_merge_named themes
+
+automation: !include automations.yaml
+script: !include scripts.yaml
+scene: !include scenes.yaml
+
+rpi_gpio:
+  path: "/dev/gpiochip0"
+
+switch:
+  - platform: rpi_gpio
+    switches:
+      - port: 17
+        name: "LED1"
+      - port: 18
+        name: "LED2"
